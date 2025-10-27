@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "黃正豪",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -68.86,
+      "left": -255.5,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -169.37, "left": -329.6, "attrs": {} },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": 17.2, "left": -80.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:VSS", "esp:5V", "red", [ "v0" ] ],
+    [ "esp:25", "lcd1:D4", "blue", [ "v0" ] ],
+    [ "lcd1:D5", "esp:33", "violet", [ "v0" ] ],
+    [ "lcd1:D6", "esp:32", "gray", [ "v0" ] ],
+    [ "esp:19", "keypad1:R1", "green", [ "v0" ] ],
+    [ "esp:18", "keypad1:R2", "green", [ "v278.4", "h230.4" ] ],
+    [ "esp:5", "keypad1:R3", "green", [ "v288", "h249.6" ] ],
+    [ "esp:17", "keypad1:R4", "green", [ "v297.6", "h268.8" ] ],
+    [ "esp:16", "keypad1:C1", "green", [ "v307.2", "h288" ] ],
+    [ "esp:4", "keypad1:C2", "green", [ "v316.8", "h307.2" ] ],
+    [ "esp:0", "keypad1:C3", "green", [ "v326.4", "h326.4" ] ],
+    [ "esp:2", "keypad1:C4", "green", [ "v336", "h345.6" ] ],
+    [ "lcd1:VDD", "esp:GND.1", "black", [ "v19.2", "h38.5" ] ],
+    [ "lcd1:V0", "esp:GND.1", "black", [ "v9.6", "h28.5" ] ],
+    [ "lcd1:RS", "esp:13", "gold", [ "v19.2", "h9.9" ] ],
+    [ "lcd1:RW", "esp:12", "orange", [ "v19.2", "h19.1" ] ],
+    [ "lcd1:E", "esp:14", "#8f4814", [ "v19.2", "h19.2" ] ],
+    [ "lcd1:D7", "esp:26", "white", [ "v19.2", "h0.3" ] ]
+  ],
+  "dependencies": {}
+}
